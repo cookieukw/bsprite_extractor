@@ -347,6 +347,7 @@ public class SpriteExtractor {
         try {
             System.out.println("Starting standalone extraction...");
             String[] files = {"/0.f", "/1.f", "/2.f", "/b0.f", "/b1.f", "/cm.f", "/gen0.f", "/gen1.f", "/gen2.f", "/gen3.f", "/gen4.f", "/ms.f", "/mm0.f", "/mm1.f", "/mmv.f", "/o.f", "/ui.f", "/spl.f"};
+            new File("extracted_sprites").mkdirs();
             for (String fName : files) {
                 InputStream is = SpriteExtractor.class.getResourceAsStream(fName);
                 if (is == null) {
