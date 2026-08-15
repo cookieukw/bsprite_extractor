@@ -31,9 +31,22 @@ Decompresses the pixel packet using super old techniques that varied per file (R
 The most critical step that fixed the problem. The code reads how many cutouts a Frame needs, calculates the required canvas size (Bounding Box), iterates over the modules, applies colors, performs the original J2ME mathematical rotations (`transform = FlipX | FlipY`), and paints the perfectly aligned frame into a PNG image ready for modern games!
 
 ## Usage
-To execute:
-```bash
-javac SpriteExtractor.java
-java SpriteExtractor
-```
-The generated files (`_f*` meaning full frames) will be saved inside an `extracted_sprites/` folder!
+
+To extract the sprites, you will need the original Java game file (typically named `dr240.jar`). The script is programmed to read the `.f` files (like `/0.f`, `/b1.f`, `/mm1.f`) directly from inside the `.jar`.
+
+1. **Compile the extractor:**
+   ```bash
+   javac SpriteExtractor.java
+   ```
+
+2. **Run the extractor (by putting the `.jar` in the classpath):**
+   - On Linux/Mac:
+     ```bash
+     java -cp .:dr240.jar SpriteExtractor
+     ```
+   - On Windows:
+     ```bash
+     java -cp .;dr240.jar SpriteExtractor
+     ```
+
+The script will search through the `.jar`, find Gameloft's proprietary files, decode the image math, and save all the perfectly assembled animations as PNGs inside a folder named `extracted_sprites/`.
