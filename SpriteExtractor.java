@@ -1,4 +1,5 @@
 import java.io.InputStream;
+import java.io.DataInputStream;
 import java.io.File;
 import java.awt.image.BufferedImage;
 import javax.imageio.ImageIO;
@@ -260,14 +261,14 @@ public class SpriteExtractor {
                 if (is == null) continue;
                 
                 byte[] fileBytes = new byte[is.read() << 3];
-                is.read(fileBytes); // TOC
+                new DataInputStream(is).readFully(fileBytes); // TOC
                 
                 for (int sec = 0; sec < fileBytes.length / 8; sec++) {
                     int secSize = readLittleEndianInt(fileBytes, sec * 8 + 4);
                     if (secSize <= 0) continue;
                     
                     byte[] secData = new byte[secSize];
-                    is.read(secData);
+                    new DataInputStream(is).readFully(secData);
                     
                     SpriteExtractor decoder = new SpriteExtractor();
                     decoder.parseSectionData(secData);
