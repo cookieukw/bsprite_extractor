@@ -270,9 +270,10 @@ public class SpriteExtractor {
                     byte[] secData = new byte[secSize];
                     new DataInputStream(is).readFully(secData);
                     
-                    SpriteExtractor decoder = new SpriteExtractor();
-                    decoder.parseSectionData(secData);
-                    if (decoder.moduleDimensions == null) continue;
+                    try {
+                        SpriteExtractor decoder = new SpriteExtractor();
+                        decoder.parseSectionData(secData);
+                        if (decoder.moduleDimensions == null) continue;
                     
                     // MAGIC STEP: Frame Reassembly
                     if (decoder.frameCutoutCounts != null && decoder.frameCutoutStartIndices != null && decoder.cutoutData != null) {
@@ -342,15 +343,15 @@ public class SpriteExtractor {
                                             drewAnything = true;
                                         }
                                     }
-                                }
-                                
-                                if (drewAnything) {
-                                    String name = fName.replace("/", "").replace(".f", "") + "_sec" + sec + "_f" + frame + "_p" + p + ".png";
-                                    ImageIO.write(frameImg, "png", new File(outDir, name));
+                                    
+                                    if (drewAnything) {
+                                        String name = fName.replace("/", "").replace(".f", "") + "_sec" + sec + "_f" + frame + "_p" + p + ".png";
+                                        ImageIO.write(frameImg, "png", new File(outDir, name));
+                                    }
                                 }
                             }
                         }
-                    }
+                    } catch (Exception e) { System.err.println("Skipped section due to error: " + e.getMessage()); }
                 }
                 is.close();
             }
