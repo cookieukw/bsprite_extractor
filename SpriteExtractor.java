@@ -351,6 +351,7 @@ public class SpriteExtractor {
                                 }
                             }
                         }
+                    }
                     } catch (Exception e) { System.err.println("Skipped section due to error: " + e.getMessage()); }
                 }
                 is.close();
